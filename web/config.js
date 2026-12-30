@@ -8,5 +8,5 @@ export const config = {
     appId: ""
   },
   workerUrl: "",          // যেমন: https://mk-apk-store.yourname.workers.dev
-  github: { owner: "", repo: "" }   // যে public repo-র Releases-এ APK থাকবে
+  github: { owner: "mkhasanking5-cpu", repo: "-MK-APK-Store" }   // যে public repo-র Releases-এ APK থাকবে
 };
