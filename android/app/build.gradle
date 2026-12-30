@@ -1,0 +1,24 @@
+plugins { id "com.android.application" version "8.7.3" }
+
+android {
+    namespace "com.mk.store"
+    compileSdk 35
+    defaultConfig {
+        applicationId "com.mk.store"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "SITE_URL", "\"${System.getenv('SITE_URL') ?: ''}\""
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        release {
+            storeFile file("release.jks")
+            storePassword System.getenv("KEYSTORE_PASSWORD")
+            keyAlias "mkstore"
+            keyPassword System.getenv("KEYSTORE_PASSWORD")
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.release } }
+}
